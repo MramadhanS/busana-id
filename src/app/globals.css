@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* --- KONFIGURASI TEMA (PENGGANTI TAILWIND.CONFIG.JS) --- */
+@theme {
+  /* 1. Font Setting (Terhubung ke layout.js) */
+  --font-playfair: var(--font-playfair);
+  --font-jakarta: var(--font-jakarta);
+
+  /* 2. Palet Warna Premium BUSANA.ID */
+  --color-terracotta: #8B3A3A;
+  --color-terracotta-dark: #6D2E2E;
+  --color-terracotta-light: #D6BCBC;
+
+  --color-gold: #C5A059;
+  --color-gold-glow: #EAD89E;
+
+  --color-navy: #1A365D;
+  --color-navy-deep: #0F2442;
+
+  --color-paper: #F9F7F2; /* Background Kertas */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* --- BASE STYLES (STYLE DASAR) --- */
+@layer base {
+  body {
+    /* Background Kertas dengan Tekstur Emas Halus */
+    background-color: var(--color-paper);
+    color: var(--color-navy);
+    font-family: var(--font-jakarta);
+    
+    /* Pola Grid Halus (Noise Texture) */
+    background-image: radial-gradient(var(--color-gold) 0.5px, transparent 0.5px);
+    background-size: 24px 24px;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Semua Judul pakai Font Serif (Playfair) */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair);
+    font-weight: bold;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* --- KOMPONEN UTILITY SENDIRI --- */
+@layer components {
+  /* Tombol Utama (Terracotta) */
+  .btn-primary {
+    @apply bg-terracotta text-white px-6 py-3 rounded-lg font-semibold 
+           transition-all duration-300 hover:bg-terracotta-dark 
+           hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  /* Tombol Mewah (Emas) */
+  .btn-gold {
+    @apply bg-gradient-to-r from-gold to-yellow-600 text-white px-8 py-3 rounded-full 
+           font-bold shadow-md transition-all duration-300 
+           hover:shadow-xl hover:scale-105;
+  }
+
+  /* Kartu Kaca (Glassmorphism) */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/50 shadow-sm;
+  }
+
+@keyframes slow-zoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.15); }
+}
+
+  .animate-slow-zoom {
+    animation: slow-zoom 20s ease-in-out infinite alternate;
+  }
+
+@keyframes gradient-x {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+  .animate-gradient-x {
+    background-size: 200% auto;
+    animation: gradient-x 3s ease infinite;
+  }
 }
